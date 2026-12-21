@@ -1,23 +1,38 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute } from '@tanstack/react-router';
+import { ArrowRight, Heart, MessageCircle, Brain, Music2, HandHeart, Sprout, Check, Instagram, Phone, MapPin, ChevronDown, Sparkles } from 'lucide-react';
+import care from '@/assets/parlare-care.png.asset.json';
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
-export const Route = createFileRoute("/")({
-  component: Index,
+const whatsapp = 'https://wa.me/5542999639257';
+const services = [
+  { title: 'Fonoaudiologia', icon: MessageCircle, tone: 'purple', text: 'Cuidado com a comunicação, a fala e a linguagem, respeitando cada etapa do desenvolvimento.' },
+  { title: 'Psicologia', icon: Heart, tone: 'pink', text: 'Um espaço de escuta e acolhimento para cuidar das emoções e fortalecer o bem-estar.' },
+  { title: 'Neuropsicologia', icon: Brain, tone: 'teal', text: 'Avaliação das funções cognitivas para compreender habilidades e orientar o cuidado.' },
+  { title: 'Musicoterapia', icon: Music2, tone: 'yellow', text: 'A música como caminho para a expressão, a conexão e o desenvolvimento de habilidades.' },
+  { title: 'Terapia Ocupacional', icon: HandHeart, tone: 'teal', text: 'Apoio à autonomia e à participação nas atividades do dia a dia, com significado e cuidado.' },
+  { title: 'Intervenção ABA', icon: Sprout, tone: 'purple', text: 'Acompanhamento individualizado para desenvolver habilidades e favorecer a aprendizagem.' },
+];
+export const Route = createFileRoute('/')({
+  head: () => ({ meta: [
+    { title: 'Clínica Parlare | Cuidado e desenvolvimento' },
+    { name: 'description', content: 'Conheça a Clínica Parlare: fonoaudiologia, psicologia, neuropsicologia, musicoterapia, terapia ocupacional e intervenção ABA. Fale com nossa equipe.' },
+    { property: 'og:title', content: 'Clínica Parlare | Cada pessoa, um universo de possibilidades' },
+    { property: 'og:description', content: 'Desenvolvimento, cuidado e acolhimento em um só lugar. Conheça nossos serviços.' },
+    { property: 'og:type', content: 'website' },
+    { name: 'twitter:card', content: 'summary_large_image' },
+  ] }),
+  component: Clinic,
 });
-
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
+function Brand() { return <span className="brand"><svg viewBox="0 0 64 60" aria-hidden="true"><path className="logo-pink" d="M27 10a19 19 0 1 0 0 38"/><path className="logo-teal" d="M37 10a19 19 0 1 1 0 38"/><path className="logo-purple" d="M18 29a14 14 0 0 1 14-14"/><path className="logo-yellow" d="M46 29a14 14 0 0 1-14 14"/></svg><span><span className="brand-small">CLÍNICA</span><span className="brand-name">Parlare<span className="brand-dot">.</span></span></span></span>; }
+function Clinic() {
+  return <>
+    <a className="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <header className="site-header"><div className="container header-inner"><a href="#inicio" aria-label="Clínica Parlare — início"><Brand/></a><nav aria-label="Navegação principal"><a className="nav-current" href="#inicio">Início</a><a href="#sobre">A clínica</a><a href="#servicos">Nossos serviços</a><a href="#contato">Contato</a></nav><a href={whatsapp} target="_blank" rel="noreferrer" className="button header-button"><MessageCircle size={17}/> Agendar atendimento <ArrowRight size={16}/></a></div></header>
+    <main id="conteudo">
+      <section id="inicio" className="hero"><div className="container hero-grid"><div className="hero-copy"><span className="eyebrow"><span className="small-dot"/> CUIDADO QUE ACOLHE. DESENVOLVIMENTO QUE TRANSFORMA.</span><h1>Cada pessoa, um<br/>universo de<br/><em>possibilidades.</em></h1><p>Desenvolvimento, cuidado e acolhimento em um só lugar. Na Clínica Parlare, cada história é única — e o nosso cuidado também.</p><div className="hero-actions"><a href={whatsapp} target="_blank" rel="noreferrer" className="button"><MessageCircle size={18}/> Vamos conversar <ArrowRight size={17}/></a><a href="#servicos" className="text-link">Conheça nossos serviços <ArrowRight size={17}/></a></div><div className="care-note"><span className="little-heart"><Heart size={19}/></span><span>Um olhar humano para cada etapa da vida.</span></div></div><div className="hero-visual"><span className="decor-circle"/><span className="decor-dots" aria-hidden="true">✦</span><img className="hero-photo" src={care.url} alt="Imagem ilustrativa: terapeuta e criança brincando com blocos de madeira" fetchPriority="high"/><div className="photo-note"><span className="note-icon"><Heart size={24}/></span><span><strong>Pequenas conquistas.<br/>Grandes possibilidades.</strong><small>Crescer é melhor com acolhimento.</small></span></div><span className="image-caption">Imagem ilustrativa</span></div></div><a href="#sobre" className="scroll-link">Conheça a Parlare <ChevronDown size={15}/></a></section>
+      <section className="values-strip" aria-label="Nossos valores"><div className="container values-inner"><span><Heart/> Acolhimento de verdade</span><i/><span><Sparkles/> Cuidado individualizado</span><i/><span><HandHeart/> Respeito a cada história</span><i/><span><Sprout/> Desenvolvimento com propósito</span></div></section>
+      <section id="sobre" className="about section"><div className="container about-grid"><div><span className="eyebrow">MUITO PRAZER, SOMOS A PARLARE</span><h2>O cuidado começa<br/>com uma <em>conexão.</em></h2></div><div className="about-copy"><p>Acreditamos que cada pessoa possui um potencial único a ser desenvolvido. Por isso, acolher, ouvir e compreender fazem parte de cada passo do nosso cuidado.</p><p>Reunimos diferentes especialidades em um só lugar, com um olhar atento às necessidades de cada pessoa e de sua família.</p><a className="text-link" href={whatsapp} target="_blank" rel="noreferrer">Converse com nossa equipe <ArrowRight size={17}/></a></div></div></section>
+      <section id="servicos" className="services section"><div className="container"><div className="section-heading"><div><span className="eyebrow">NOSSAS ESPECIALIDADES</span><h2>Diferentes caminhos.<br/>O mesmo <em>cuidado.</em></h2></div><p>Um olhar integrado para apoiar o desenvolvimento,<br className="desktop-break"/> a autonomia e o bem-estar.</p></div><div className="services-grid">{services.map(({ title, icon: Icon, text, tone }) => <article className={`service-card ${tone}`} key={title}><span className="service-icon"><Icon size={25} strokeWidth={1.6}/></span><h3>{title}</h3><p>{text}</p><a href={`${whatsapp}?text=${encodeURIComponent(`Olá! Gostaria de saber mais sobre ${title} na Clínica Parlare.`)}`} target="_blank" rel="noreferrer" aria-label={`Saiba mais sobre ${title}`}>Saiba mais <ArrowRight size={17}/></a></article>)}</div><p className="services-footnote"><Check size={16}/> Não sabe por onde começar? Nossa equipe pode orientar você.</p></div></section>
+      <section id="contato" className="contact section"><div className="container contact-panel"><div><span className="eyebrow">VAMOS DAR O PRIMEIRO PASSO?</span><h2>Estamos aqui para<br/><em>acolher você.</em></h2><p>Tire suas dúvidas, conheça os atendimentos e agende<br className="desktop-break"/> uma conversa com a nossa equipe.</p><a href={whatsapp} target="_blank" rel="noreferrer" className="button"><MessageCircle size={18}/> Falar pelo WhatsApp <ArrowRight size={17}/></a></div><div className="contact-details"><a href={whatsapp} target="_blank" rel="noreferrer"><span className="contact-icon"><Phone size={23}/></span><span><small>WHATSAPP</small><strong>(42) 99963-9257</strong><span>Vamos conversar sobre o seu atendimento</span></span><ArrowRight size={19}/></a><a href="https://www.instagram.com/parlareclinica/" target="_blank" rel="noreferrer"><span className="contact-icon"><Instagram size={23}/></span><span><small>ACOMPANHE NOSSO DIA A DIA</small><strong>@parlareclinica</strong><span>Conheça mais sobre a Clínica Parlare</span></span><ArrowRight size={19}/></a><a href="https://www.google.com/maps/search/?api=1&query=Rua+Bento+Ribeiro+128+Nova+R%C3%BAssia" target="_blank" rel="noreferrer"><span className="contact-icon"><MapPin size={23}/></span><span><small>VENHA NOS CONHECER</small><strong>Rua Bento Ribeiro, 128</strong><span>Bairro Nova Rússia</span></span><ArrowRight size={19}/></a></div></div></section>
+    </main><footer><div className="container footer-inner"><a href="#inicio" aria-label="Clínica Parlare — voltar ao início"><Brand/></a><p>Desenvolvimento, cuidado e acolhimento em um só lugar.</p><a href="https://www.instagram.com/parlareclinica/" target="_blank" rel="noreferrer" aria-label="Instagram da Clínica Parlare"><Instagram size={21}/></a></div><div className="container footer-bottom"><span>© 2026 Clínica Parlare. Todos os direitos reservados.</span><span>Feito com cuidado <Heart size={12}/></span></div></footer>
+  </>;
 }
