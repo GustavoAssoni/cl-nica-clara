@@ -1,6 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { ArrowRight, Heart, MessageCircle, Brain, Music2, HandHeart, Sprout, Check, Instagram, Phone, MapPin, ChevronDown, Sparkles } from 'lucide-react';
 import care from '@/assets/parlare-care.png.asset.json';
+import logo from '@/assets/parlare-logo.png.asset.json';
 
 const whatsapp = 'https://wa.me/5542999639257';
 const services = [
@@ -22,7 +23,7 @@ export const Route = createFileRoute('/')({
   ] }),
   component: Clinic,
 });
-function Brand() { return <span className="brand"><svg viewBox="0 0 64 60" aria-hidden="true"><path className="logo-pink" d="M27 10a19 19 0 1 0 0 38"/><path className="logo-teal" d="M37 10a19 19 0 1 1 0 38"/><path className="logo-purple" d="M18 29a14 14 0 0 1 14-14"/><path className="logo-yellow" d="M46 29a14 14 0 0 1-14 14"/></svg><span><span className="brand-small">CLÍNICA</span><span className="brand-name">Parlare<span className="brand-dot">.</span></span></span></span>; }
+function Brand() { return <span className="brand"><img className="brand-image" src={logo.url} alt="Logo da Clínica Parlare" width={321} height={200}/></span>; }
 function Clinic() {
   return <>
     <a className="skip-link" href="#conteudo">Pular para o conteúdo</a>
